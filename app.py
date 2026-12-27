@@ -1,4 +1,4 @@
-import json
+﻿import json
 from datetime import date, datetime
 import pandas as pd
 import streamlit as st
@@ -56,7 +56,7 @@ if sits:
 
 st.metric("Inscrições abertas", int((df["Situação"] == "Aberto").sum()))
 st.dataframe(
-    df.drop(columns=["_o", "_fim"]), hide_index=True, use_container_width=True,
+    df.drop(columns=["_o", "_fim"]), hide_index=True, width="stretch",
     column_config={"Edital": st.column_config.LinkColumn("Edital", display_text="abrir"),
                    "Página": st.column_config.LinkColumn("Página", display_text="abrir")},
 )
