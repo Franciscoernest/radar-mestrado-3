@@ -1,13 +1,24 @@
 """Vigia as páginas oficiais, usa as datas do CSV e avisa no Telegram."""
-import csv, io, json, os, re
+import csv, io, json, os, re, time
 from datetime import date, datetime, timedelta, timezone
 from urllib.parse import urljoin
-import pdfplumber, requests
+import requests, urllib3
 from bs4 import BeautifulSoup
 
 PALAVRAS = re.compile(r"edital|sele[cç][aã]o|seletivo|inscri|mestrado", re.I)
-HEADERS = {"User-Agent": "RadarMestrado/2.0 (uso pessoal)"}
+# Alguns sites (ex.: UNIFESP) bloqueiam User-Agent de robô; usamos um de navegador comum.
+HEADERS = {
+    "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                   "(KHTML, like Gecko) Chrome/124.0 Safari/537.36 RadarMestrado/2.1"),
+    "Accept-Language": "pt-BR,pt;q=0.9",
+}
 BRT = timezone(timedelta(hours=-3))
+TENTATIVAS, ESPERA = 3, 4
+REGIOES = {
+    "Norte": "AC AP AM PA RO RR TO", "Nordeste": "AL BA CE MA PB PE PI RN SE",
+    "Centro-Oeste": "DF GO MT MS", "Sudeste": "ES MG RJ SP", "Sul": "PR RS SC",
+}
+UF_REGIAO = {uf: r for r, ufs in REGIOES.items() for uf in ufs.split()}
 
 
 def data(texto):
@@ -59,9 +70,32 @@ def validar(programas):
 
 
 def baixar(url):
-    r = requests.get(url, headers=HEADERS, timeout=30)
-    r.raise_for_status()
-    return r
+    """Baixa com tentativas. Se o certificado do site estiver quebrado (comum em
+    sites .gov.br sem a cadeia completa), tenta sem verificar: só leitura pública."""
+    ultimo = None
+    for n in range(TENTATIVAS):
+        try:
+            r = requests.get(url, headers=HEADERS, timeout=(10, 40))
+            r.raise_for_status()
+            return r
+        except requests.exceptions.SSLError as e:
+            ultimo = e
+            try:
+                urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+                r = requests.get(url, headers=HEADERS, timeout=(10, 40), verify=False)
+                r.raise_for_status()
+                return r
+            except requests.RequestException as e2:
+                ultimo = e2
+        except requests.exceptions.HTTPError as e:
+            ultimo = e
+            if e.response is not None and e.response.status_code in (403, 404, 410):
+                break  # insistir não adianta
+        except requests.RequestException as e:
+            ultimo = e
+        if n < TENTATIVAS - 1:
+            time.sleep(ESPERA * (n + 1))
+    raise ultimo
 
 
 def analisar_pagina(url):
@@ -76,6 +110,7 @@ def analisar_pagina(url):
 
 
 def ler_pdf(url):
+    import pdfplumber
     with pdfplumber.open(io.BytesIO(baixar(url).content)) as pdf:
         return "\n".join(p.extract_text() or "" for p in pdf.pages[:8])
 
@@ -122,6 +157,10 @@ def avisos_de_calendario(p, item, hoje):
         if (f - hoje).days <= 7:
             eventos.append((f"fecha:{p['fim']}",
                             f"Faltam {(f - hoje).days} dia(s) para encerrar: {nome}. {link}"))
+    i = data(p["inicio"])
+    if situacao(p, hoje) == "Em breve" and (i - hoje).days <= 7:
+        eventos.append((f"breve:{p['inicio']}",
+                        f"Abre em {(i - hoje).days} dia(s) ({i:%d/%m/%Y}): {nome}. {link}"))
     for ev, msg in eventos:
         if ev not in feitos:
             avisar(msg)

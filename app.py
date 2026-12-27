@@ -2,7 +2,7 @@ import json
 from datetime import date, datetime
 import pandas as pd
 import streamlit as st
-from radar import BRT, carregar, chave, data, situacao
+from radar import BRT, UF_REGIAO, carregar, chave, data, situacao
 
 st.set_page_config(page_title="Radar Mestrado Farma", layout="wide")
 st.title("Radar Mestrado Farma")
@@ -26,8 +26,11 @@ for p in carregar():
         aviso = "Página mudou: conferir"
     linhas.append({
         "Situação": situacao(p, hoje), "Universidade": p["universidade"], "UF": p["uf"],
+        "Região": UF_REGIAO.get(p["uf"], ""),
         "Programa": p["programa"], "Área": p["area"],
-        "Prazo": fim.strftime("%d/%m/%Y") if fim else "", "Vagas": p["vagas"],
+        "Prazo": fim.strftime("%d/%m/%Y") if fim else "",
+        "Dias p/ fechar": (fim - hoje).days if fim and fim >= hoje else None,
+        "Vagas": p["vagas"],
         "Edital": p["url_edital"], "Página": p["url"], "Aviso": aviso,
         "Conferido em": verif.strftime("%d/%m/%Y") if verif else "",
         "_fim": fim or date.max,
@@ -37,10 +40,13 @@ df = pd.DataFrame(linhas)
 df["_o"] = df["Situação"].map(ORDEM)
 df = df.sort_values(["_o", "_fim", "Universidade"])
 
-c1, c2, c3 = st.columns(3)
-ufs = c1.multiselect("Estado", sorted(df["UF"].unique()))
-areas = c2.multiselect("Área", sorted(df["Área"].unique()))
-sits = c3.multiselect("Situação", list(ORDEM))
+c1, c2, c3, c4 = st.columns(4)
+regioes = c1.multiselect("Região", sorted(df["Região"].unique()))
+ufs = c2.multiselect("Estado", sorted(df["UF"].unique()))
+areas = c3.multiselect("Área", sorted(df["Área"].unique()))
+sits = c4.multiselect("Situação", list(ORDEM))
+if regioes:
+    df = df[df["Região"].isin(regioes)]
 if ufs:
     df = df[df["UF"].isin(ufs)]
 if areas:
