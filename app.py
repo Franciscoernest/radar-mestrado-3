@@ -1,53 +1,57 @@
 import json
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime
 import pandas as pd
 import streamlit as st
+from radar import BRT, carregar, chave, data, situacao
 
 st.set_page_config(page_title="Radar Mestrado Farma", layout="wide")
 st.title("Radar Mestrado Farma")
 
-programas = pd.read_csv("programas.csv").fillna("")
+hoje = datetime.now(BRT).date()
 try:
     with open("status.json", encoding="utf-8") as f:
         status = json.load(f)
 except FileNotFoundError:
     status = {}
-hoje = datetime.now(timezone(timedelta(hours=-3))).date()
 
-
-def situacao(p):
-    s = status.get(p.universidade, {})
-    if not p.url:
-        return "Falta cadastrar o link", None
+ORDEM = {"Aberto": 0, "Em breve": 1, "Conferir": 2, "Encerrado": 3}
+linhas = []
+for p in carregar():
+    s = status.get(chave(p), {})
+    verif, fim = data(p["verificado_em"]), data(p["fim"])
+    aviso = ""
     if s.get("erro"):
-        return "Página com erro", None
-    e = s.get("edital") or {}
-    try:
-        inicio, fim = date.fromisoformat(e["inicio"]), date.fromisoformat(e["fim"])
-    except (KeyError, TypeError, ValueError):
-        return "Conferir no site", None
-    if inicio <= hoje <= fim:
-        return "Aberto", fim
-    return ("Em breve" if hoje < inicio else "Encerrado"), fim
+        aviso = "Página com erro"
+    elif s.get("mudou_em") and (not verif or verif < date.fromisoformat(s["mudou_em"])):
+        aviso = "Página mudou: conferir"
+    linhas.append({
+        "Situação": situacao(p, hoje), "Universidade": p["universidade"], "UF": p["uf"],
+        "Programa": p["programa"], "Área": p["area"],
+        "Prazo": fim.strftime("%d/%m/%Y") if fim else "", "Vagas": p["vagas"],
+        "Edital": p["url_edital"], "Página": p["url"], "Aviso": aviso,
+        "Conferido em": verif.strftime("%d/%m/%Y") if verif else "",
+        "_fim": fim or date.max,
+    })
 
+df = pd.DataFrame(linhas)
+df["_o"] = df["Situação"].map(ORDEM)
+df = df.sort_values(["_o", "_fim", "Universidade"])
 
-res = [situacao(p) for p in programas.itertuples()]
-programas["situacao"] = [r[0] for r in res]
-programas["prazo"] = [r[1].strftime("%d/%m/%Y") if r[1] else "" for r in res]
-
-c1, c2 = st.columns(2)
-ufs = c1.multiselect("Estado", sorted(programas.uf.unique()))
-sit = c2.multiselect("Situação", sorted(programas.situacao.unique()))
-tabela = programas
+c1, c2, c3 = st.columns(3)
+ufs = c1.multiselect("Estado", sorted(df["UF"].unique()))
+areas = c2.multiselect("Área", sorted(df["Área"].unique()))
+sits = c3.multiselect("Situação", list(ORDEM))
 if ufs:
-    tabela = tabela[tabela.uf.isin(ufs)]
-if sit:
-    tabela = tabela[tabela.situacao.isin(sit)]
+    df = df[df["UF"].isin(ufs)]
+if areas:
+    df = df[df["Área"].isin(areas)]
+if sits:
+    df = df[df["Situação"].isin(sits)]
 
-st.metric("Inscrições abertas", int((tabela.situacao == "Aberto").sum()))
+st.metric("Inscrições abertas", int((df["Situação"] == "Aberto").sum()))
 st.dataframe(
-    tabela[["universidade", "uf", "programa", "situacao", "prazo", "url"]],
-    hide_index=True, use_container_width=True,
-    column_config={"url": st.column_config.LinkColumn("Página oficial")},
+    df.drop(columns=["_o", "_fim"]), hide_index=True, use_container_width=True,
+    column_config={"Edital": st.column_config.LinkColumn("Edital", display_text="abrir"),
+                   "Página": st.column_config.LinkColumn("Página", display_text="abrir")},
 )
-st.caption("Datas lidas por IA podem estar erradas. Confirme sempre no edital.")
+st.caption("As datas vêm de conferência manual. Confirme sempre no edital oficial.")

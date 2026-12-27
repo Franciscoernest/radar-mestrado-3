@@ -1,24 +1,45 @@
-universidade,uf,programa,url
-USP,SP,Programas da FCF,https://fcf.usp.br/pos-graduacao/
-Unicamp,SP,Ciências Farmacêuticas,https://www.fcf.unicamp.br/ppgcf/processo-seletivo
-UNESP,SP,Ciências Farmacêuticas,
-UFRJ,RJ,Ciências Farmacêuticas,https://farmacia.ufrj.br/pos-graduacao/ppgcf/
-UFMG,MG,Ciências Farmacêuticas,https://www.farmacia.ufmg.br/
-UFJF,MG,Ciências Farmacêuticas,https://www2.ufjf.br/ppgcienciasfarmaceuticas/
-UFOP,MG,CiPharma,
-UFES,ES,Ciências Farmacêuticas,https://farmacia.vitoria.ufes.br/
-UFRGS,RS,Ciências Farmacêuticas,
-UFSC,SC,Farmácia,
-Univali,SC,Ciências Farmacêuticas,
-UFPR,PR,Ciências Farmacêuticas,
-UnB,DF,Ciências Farmacêuticas,
-UFG,GO,Ciências Farmacêuticas,https://prpg.ufg.br/n/14387-mestrado_farmacia
-UFC,CE,Ciências Farmacêuticas,http://www.ppgcf.ufc.br
-UFBA,BA,Farmácia,http://www.ppgfarmacia.far.ufba.br
-UEFS,BA,Ciências Farmacêuticas,
-UFAL,AL,Ciências Farmacêuticas,
-UFS,SE,Ciências Farmacêuticas,https://ppgcf.ufs.br/conteudo/79660-processo-seletivo-2027-1
-UFPE,PE,Ciências Farmacêuticas,
-UEPB,PB,Ciências Farmacêuticas,https://uepb.edu.br/pos-graduacao-em-ciencias-farmaceuticas-abre-inscricoes-para-turma-2027-1-do-mestrado-academico-com-23-vagas-disponiveis/
-UFRN,RN,Ciências Farmacêuticas,
-UFPA,PA,Ciências Farmacêuticas,http://www.ppgcf.propesp.ufpa.br/
+universidade,uf,programa,area,url,url_edital,inicio,fim,vagas,verificado_em
+UNIFAL-MG,MG,Ciências Farmacêuticas,Ciências Farmacêuticas,https://www.unifal-mg.edu.br/ppgcf/editais-mestrado-doutorado/,https://unifal-mg.edu.br/ppgcf/wp-content/uploads/sites/131/2026/12/SEI_1961210_Edital_N__36_2026_COPG_PRPPG.pdf,2026-12-22,2027-02-01,18,26/12/2026
+Univali,SC,Ciências Farmacêuticas,Ciências Farmacêuticas,https://portal.univali.br/pos/mestrado-doutorado/ppgcf/processo-seletivo,https://portal.univali.br/pos/mestrado-doutorado/ppgcf/processo-seletivo,2026-11-20,2027-03-05,15,26/12/2026
+UNEB,BA,Ciências Farmacêuticas,Ciências Farmacêuticas,https://ppgfarma.uneb.br/,https://editais.uneb.br/edital_c1_dcv_109_2026,2026-11-25,2026-12-30,20,26/12/2026
+UFRN,RN,Ciências Farmacêuticas,Ciências Farmacêuticas,https://posgraduacao.ufrn.br/ppgcf,https://sigaa.ufrn.br/sigaa/public/programa/processo_seletivo.jsf?id=366&lc=pt_BR,2026-12-21,2027-02-15,29,26/12/2026
+UFG,GO,Ciências Farmacêuticas,Ciências Farmacêuticas,https://ppgcf.farmacia.ufg.br/p/64087-processo-seletivo-2027-1,https://ppgcf.farmacia.ufg.br/p/64087-processo-seletivo-2027-1,2027-01-04,2027-02-01,,26/12/2026
+UnB,DF,Ciências Farmacêuticas,Ciências Farmacêuticas,https://ppgcf.unb.br/selecao,https://ppgcf.unb.br/wp-content/uploads/2026/11/Edital_15131381_SEI_15129462_Edital_2_2026.pdf,2027-01-04,2027-01-11,12,26/12/2026
+UNICENTRO/UEPG,PR,Ciências Farmacêuticas,Ciências Farmacêuticas,https://www3.unicentro.br/ppgcf/,https://www3.unicentro.br/ppgcf/wp-content/uploads/sites/12/2026/12/Edital_52_2026_Selecao_de_Mestrado_assinado_assinado_6b23d86dc5ef4.pdf,2026-12-17,2027-02-15,30,26/12/2026
+UNIOESTE,PR,Ciências Farmacêuticas,Ciências Farmacêuticas,https://www.unioeste.br/portal/pos-ppgcf/editais/alunos-regulares/85726-2027-processo-seletivo-para-alunos-regulares-turma-2027,https://unioeste.br/portal/arq/files/PPGCF/Editais/2026/Edital_21_de_2026_-_Selecao_2027.pdf,2026-09-09,2027-01-22,17,26/12/2026
+UNISO,SP,Ciências Farmacêuticas,Ciências Farmacêuticas,https://farmacia.uniso.br/view/processo-seletivo-alunos-regulares,https://farmacia.uniso.br/assets/docs/processo-seletivo/alunos-regulares/edital.pdf,2026-11-23,2027-01-29,15,26/12/2026
+UNIPAMPA,RS,Ciências Farmacêuticas,Ciências Farmacêuticas,https://cursos.unipampa.edu.br/cursos/ppgcf/,https://unipampa.edu.br/portal/sites/default/files/documentos/edital_355-2026_-_edital_de_programa_de_pos-graduacao_em_ciencias_farmaceuticas_da_universidade_federal_do_pampa_e_universidade_catolica_de_santa_fe_processo_seletivo_para_ingresso_de_discentes_na_turma_de_mestrado.pdf,2026-12-01,2027-01-15,,26/12/2026
+UNIFESP,SP,Ciências Farmacêuticas,Ciências Farmacêuticas,https://ppg.unifesp.br/cienciasfarmaceuticas/ingresso/pre-matricula,https://ppg.unifesp.br/cienciasfarmaceuticas/ingresso/pre-matricula,,,,26/12/2026
+UFMG,MG,Ciências Farmacêuticas,Ciências Farmacêuticas,https://www.farmacia.ufmg.br/selecao-ppgcf,https://www.farmacia.ufmg.br/wp-content/uploads/2026/11/Edital-Regular-Ciencias-Farmaceuticas-MD-2027.pdf,2026-11-12,2026-12-10,25,26/12/2026
+UFOP,MG,Ciências Farmacêuticas,Ciências Farmacêuticas,https://cipharma.ufop.br/20271,https://cipharma.ufop.br/20271,2026-10-22,2026-11-06,9,26/12/2026
+UFVJM,MG,Ciências Farmacêuticas,Ciências Farmacêuticas,https://site.ufvjm.edu.br/ppgcf/2026/10/processo-seletivo-mestrado-ppgcfar-20271,https://portal.ufvjm.edu.br/editais/prppg/stricto-sensu/2027/2027-1/programa-de-pos-graduacao-em-ciencias-farmaceuticas/edital-02-2027-selecao-para-o-programa-de-pos-graduacao-em-ciencias-farmaceuticas-para-o-primeiro-semestre-academico-do-ano-de-2027,,2026-10-14,,26/12/2026
+UFAL,AL,Ciências Farmacêuticas,Ciências Farmacêuticas,https://icf.ufal.br/pt-br/pos-graduacao/ciencias-farmaceuticas/selecoes/regular/2027-1,https://icf.ufal.br/pt-br/pos-graduacao/ciencias-farmaceuticas/selecoes/regular/2027-1,,,20,26/12/2026
+UFC,CE,Ciências Farmacêuticas,Ciências Farmacêuticas,https://www.ppgcf.ufc.br/,https://www.ppgcf.ufc.br/images/Edital_Ci%C3%AAncias_Farmac%C3%AAuticas_-_publicado.pdf,2026-11-16,2026-12-11,20,26/12/2026
+UFAM,AM,Ciências Farmacêuticas,Ciências Farmacêuticas,https://ppgcf.ufam.edu.br/,https://edoc.ufam.edu.br/bitstream/123456789/12287/1/EDITAL%20N.%C2%BA%20065-2026-PROPESP-UFAM-PPGCF-M-2027-1-Site.pdf,2026-10-14,2026-10-30,,26/12/2026
+UEPB,PB,Ciências Farmacêuticas,Ciências Farmacêuticas,https://uepb.edu.br/pos-graduacao-em-ciencias-farmaceuticas-abre-inscricoes-para-turma-2027-1-do-mestrado-academico-com-23-vagas-disponiveis,https://uepb.edu.br/pos-graduacao-em-ciencias-farmaceuticas-abre-inscricoes-para-turma-2027-1-do-mestrado-academico-com-23-vagas-disponiveis,2026-10-23,2026-12-14,23,26/12/2026
+UFSM,RS,Ciências Farmacêuticas,Ciências Farmacêuticas,https://www.ufsm.br/cursos/pos-graduacao/santa-maria/ppgcf/processo-seletivo,https://www.ufsm.br/app/uploads/sites/530/2026/10/MEST_CIEFARM_033_26.pdf,2026-09-24,2026-10-22,,26/12/2026
+Unicamp,SP,Ciências Farmacêuticas,Ciências Farmacêuticas,https://www.fcf.unicamp.br/ppgcf/processo-seletivo,https://www.fcf.unicamp.br/wp-content/uploads/sites/91/2026/09/editalPPGCFUnicamp1s2027-retificado.pdf,2026-10-16,2026-10-22,,26/12/2026
+USP Ribeirão Preto,SP,Ciências Farmacêuticas,Ciências Farmacêuticas,https://fcfrp.usp.br/pt/ensino/pos-graduacao/ciencias-farmaceuticas/pcf-processo-seletivo,https://fcfrp.usp.br/pt/ensino/pos-graduacao/ciencias-farmaceuticas/pcf-processo-seletivo,2026-09-14,2026-10-04,,26/12/2026
+UFES,ES,Ciências Farmacêuticas,Ciências Farmacêuticas,https://farmacia.vitoria.ufes.br/pt-br/conteudo/pos-graduacao-edital-no-022026-ppgcfar-processo-seletivo-mestrado-turma-20271,https://prppg.ufes.br/sites/prppg.ufes.br/files/field/anexo/edital_02_2026_-_ppgcfar_-_processo_seletivo_-_mestrado_-_turma_2027_1_alterado_em_31.08.2026.pdf,2026-09-14,2026-10-01,23,26/12/2026
+UEL,PR,Ciências Farmacêuticas,Ciências Farmacêuticas,https://pos.uel.br/ppgcfuel/,https://pos.uel.br/ppgcfuel/wp-content/uploads/2026/09/EDITAL-ALUNO-REGULAR-PPGCF-2027-1o-Semestre.pdf,2026-09-09,2026-11-26,,26/12/2026
+UFPE,PE,Ciências Farmacêuticas,Ciências Farmacêuticas,https://www.ufpe.br/ppgcf,https://www.ufpe.br/documents/39690/7518304/BO_179-2026-91-106.pdf/89e1fba0-a46e-4b89-860c-8ab40ac6241f,,,,26/12/2026
+UFS,SE,Ciências Farmacêuticas,Ciências Farmacêuticas,https://ppgcf.ufs.br/,https://ppgcf.ufs.br/conteudo/79660-processo-seletivo-2027-1,2026-09-14,2026-10-13,24,26/12/2026
+UEM,PR,Ciências Farmacêuticas,Ciências Farmacêuticas,https://pcf.uem.br/,https://pcf.uem.br/processos-seletivos,2026-11-02,2026-11-27,,26/12/2026
+UEFS,BA,Ciências Farmacêuticas,Ciências Farmacêuticas,https://ppgcf.uefs.br/,https://ppgcf.uefs.br/editais,2026-09-23,2026-10-22,,26/12/2026
+UFMS,MS,Ciências Farmacêuticas,Ciências Farmacêuticas,https://ppgfarmacia.ufms.br/,https://posgraduacao.ufms.br/portal/cursos/verificar-inscricao/153,,2026-10-05,,26/12/2026
+UFPI,PI,Ciências Farmacêuticas,Ciências Farmacêuticas,https://ufpi.br/editais-ufpi/70543-resultado-final-da-selecao-do-ppg-em-ciencias-farmaceuticas-com-ingresso-em-2027-1,https://ufpi.br/images/editais/Cincias%20Farmacuticas%20M-D.pdf,,,24,26/12/2026
+UFRJ,RJ,Ciências Farmacêuticas,Ciências Farmacêuticas,https://farmacia.ufrj.br/pos-graduacao/ppgcf/,https://farmacia.ufrj.br/pos-graduacao/ppgcf/,,,,26/12/2026
+UFPR,PR,Ciências Farmacêuticas,Ciências Farmacêuticas,https://www.prppg.ufpr.br/site/ppgfarmaceuticas/pb/mestrado/,https://www.prppg.ufpr.br/site/ppgfarmaceuticas/pb/mestrado/,,,,26/12/2026
+UFJF,MG,Ciências Farmacêuticas,Ciências Farmacêuticas,https://www2.ufjf.br/ppgcienciasfarmaceuticas/processo-seletivo-mestrado,https://www2.ufjf.br/ppgcienciasfarmaceuticas/processo-seletivo-mestrado,,,,26/12/2026
+UFSJ,MG,Ciências Farmacêuticas,Ciências Farmacêuticas,https://ufsj.edu.br/ppgcf,https://ufsj.edu.br/ppgcf,,,,26/12/2026
+UFPA,PA,Ciências Farmacêuticas,Ciências Farmacêuticas,https://www.ppgcf.propesp.ufpa.br/,https://www.ppgcf.propesp.ufpa.br/index.php/br/ingresso/selecao-atual,,,,26/12/2026
+UNIFAP,AP,Ciências Farmacêuticas,Ciências Farmacêuticas,https://www2.unifap.br/ppgcf/,https://www2.unifap.br/ppgcf/processos-seletivos/,,,,26/12/2026
+UFRPE,PE,Ciências Farmacêuticas,Ciências Farmacêuticas,https://prpg.ufrpe.br/,https://prpg.ufrpe.br/programas-mestrado-doutorado,,,,26/12/2026
+UFRGS,RS,Ciências Farmacêuticas,Ciências Farmacêuticas,https://www.ufrgs.br/ppgcf/,https://www.ufrgs.br/ppgcf/,,,,26/12/2026
+UFBA,BA,Farmácia,Farmácia,https://ppgfarmacia.far.ufba.br/pt-br/ingresso-no-ppgfar,https://sigaa.ufba.br/sigaa/public/processo_seletivo/lista.jsf?aba=p-processo&nivel=S,2026-12-15,2027-01-18,12,26/12/2026
+UFBA,BA,Assistência Farmacêutica,Áreas afins,https://sigaa.ufba.br/sigaa/public/processo_seletivo/lista.jsf?aba=p-processo&nivel=S,https://sigaa.ufba.br/sigaa/public/processo_seletivo/lista.jsf?aba=p-processo&nivel=S,2026-12-14,2027-01-15,9,26/12/2026
+UFES,ES,Assistência Farmacêutica,Áreas afins,https://assistenciafarmaceutica.alegre.ufes.br/20271-0,https://assistenciafarmaceutica.alegre.ufes.br/20271,2026-12-17,2027-01-04,,26/12/2026
+UFSC,SC,Farmacologia,Áreas afins,https://ppgfarmaco.ufsc.br/,https://ppgfarmaco.paginas.ufsc.br/files/2025/11/Edital_05-2026_02Selecao_Mestrado_PPGFMC_assinado.pdf,2026-12-18,2027-01-22,,26/12/2026
+UFPB,PB,Produtos Naturais e Sintéticos Bioativos,Áreas afins,https://sigaa.ufpb.br/publico#processos-seletivos,https://sig-arq.ufpb.br/arquivos/202615913088e497866224f0c6b389c18/EDITAL_DE_SELECAO_2027_MD_FINAL.pdf,2027-01-08,2027-01-20,30,26/12/2026
+UFSC,SC,Farmácia,Farmácia,https://noticias.ufsc.br/2026/09/programa-de-pos-graduacao-em-farmacia-abre-inscricoes-para-mestrado/,https://noticias.ufsc.br/2026/09/programa-de-pos-graduacao-em-farmacia-abre-inscricoes-para-mestrado/,2026-10-01,2026-10-30,,26/12/2026
+UFPE,PE,Inovação Terapêutica,Áreas afins,https://www.ufpe.br/ppgit,https://www.ufpe.br/ppgit/selecoes,2026-10-09,2026-10-22,30,26/12/2026
